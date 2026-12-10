@@ -80,7 +80,16 @@ export function guestSession() {
   return session;
 }
 
-export const currentSession = () => read("sm_session", null);
+// One-click test account: no email or password. Its cart starts with TEST_CART
+// (matched by product name, so it works with the backend catalog too).
+export const TEST_CART = { "Toned milk": 2, "Brown bread": 1, "Basmati rice": 1, "Potato chips": 3, "Orange juice": 1, Bananas: 1 };
+export function testUserSession() {
+  const session = { username: "test-user", firstName: "Test User", test: true };
+  write("sm_session", session);
+  return session;
+}
+
+export const currentSession =() => read("sm_session", null);
 export function signOut() {
   try {
     localStorage.removeItem("sm_session");

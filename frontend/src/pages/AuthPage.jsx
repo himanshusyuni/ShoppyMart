@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import StoreMap from "../components/StoreMap";
 import { Logo } from "../components/ui";
-import { guestSession, isDemo, signIn, signUp } from "../lib/api";
+import { LuUserCheck } from "react-icons/lu";
+import { guestSession, isDemo, signIn, signUp, testUserSession } from "../lib/api";
 import { planRoute } from "../lib/storeMap";
 
 // A sample list for the welcome picture: milk, bread, rice, chips, juice.
@@ -116,9 +117,15 @@ export default function AuthPage({ onSignedIn }) {
           <div className="my-5 flex items-center gap-3 text-sm text-muted">
             <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
           </div>
-          <button type="button" className="btn-ghost w-full" onClick={() => onSignedIn(guestSession())}>
-            Continue as guest
-          </button>
+          <div className="grid gap-3">
+            <button type="button" className="btn-lemon w-full text-base" onClick={() => onSignedIn(testUserSession())}>
+              <LuUserCheck aria-hidden="true" /> Log in as test user
+            </button>
+            <button type="button" className="btn-ghost w-full" onClick={() => onSignedIn(guestSession())}>
+              Continue as guest
+            </button>
+          </div>
+          <p className="mt-2 text-[13px] text-muted">The test user starts with a few items in the cart, ready to plan a route.</p>
           {isDemo && (
             <p className="mt-6 text-[13px] text-muted">
               Demo mode: accounts and carts are saved in this browser only.

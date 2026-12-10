@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import AuthPage from "./pages/AuthPage";
 import ShopPage from "./pages/ShopPage";
 import RoutePage from "./pages/RoutePage";
-import { currentSession, fetchCatalog, loadCart, saveCart, signOut } from "./lib/api";
+import { TEST_CART, currentSession, fetchCatalog, loadCart, saveCart, signOut } from "./lib/api";
 
 // Views are plain #names (#shop, #route) so the app works on any static host without server rewrites.
 const viewFromHash = () => (location.hash.replace("#", "") === "route" ? "route" : "shop");
@@ -22,10 +22,17 @@ export default function App() {
 
   useEffect(() => {
     if (!session) return;
-    setCart(loadCart(session));
+    const saved = loadCart(session);
+    setCart(saved);
     fetchCatalog()
       .then((items) => {
         setCatalog(items);
+        if (session.test && !Object.keys(saved).length) {
+          const starter = {};
+          for (const p of items) if (TEST_CART[p.name]) starter[p.id] = TEST_CART[p.name];
+          setCart(starter);
+          saveCart(session, starter);
+        }
         setCatalogError("");
       })
       .catch(() => setCatalogError("We couldn't reach the store's catalog. Check your connection and try again."));
