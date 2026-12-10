@@ -39,4 +39,4 @@ cd frontend && VITE_API_URL=http://localhost:3000 npm run dev
 ## Deploy
 
 - **Frontend**: any static host. On Vercel, set the project root to `frontend` (build `npm run build`, output `dist`). Set `VITE_API_URL` to use the backend; leave it unset for demo mode.
-- **Backend**: Vercel with root `backend`, environment variables `MONGODB_URI`, `JWT_SECRET` and `CORS_ORIGIN` (your frontend URL). `GET /api/health` reports whether the database is connected.
+- **Backend**: Vercel with root `backend`, environment variables `MONGODB_URI` (or `ATLAS_MONGODB_URI`, which the Vercel MongoDB Atlas integration sets), `JWT_SECRET` and `CORS_ORIGIN` (your frontend URL). `GET /api/health` reports whether the database is connected.
