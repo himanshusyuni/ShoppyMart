@@ -2,6 +2,13 @@
 
 An in-store shopping companion: build your grocery list, and ShoppyMart plans the shortest walk through the store's aisles — stop by stop, from the entrance to the checkout.
 
+## Live
+
+- **App:** https://shoppy-mart-ochre.vercel.app — click **Log in as test user** to try it without an account (it starts with a few items in the cart), or create your own.
+- **API:** https://shoppy-mart-8cnp.vercel.app — e.g. [`/api/health`](https://shoppy-mart-8cnp.vercel.app/api/health) and [`/api/item/bulk`](https://shoppy-mart-8cnp.vercel.app/api/item/bulk).
+
+## Features
+
 - **Catalog** with search and aisle filters, live cart totals (with a 5% member discount).
 - **Route planner**: the store floor is a graph of 28 walk points. Distances come from Dijkstra; stop order uses nearest-neighbour plus 2-opt, so the trip is one efficient loop instead of item-by-item back-and-forth.
 - **Guided walk**: a floor-plan map shows the live leg, walked legs and your position; tick off each stop as you pick it up.
