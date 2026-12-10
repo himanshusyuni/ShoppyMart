@@ -101,6 +101,7 @@ router.post("/signin", async (req, res) => {
     res.json({
         message: "User signed in successfully",
         token: token,
+        firstName: user.firstName,
         check:1
     })
 })

@@ -1,18 +1,84 @@
+/*
+  VOICE   friendly, quick, practical — a store helper you glance at with a trolley in hand
+  IDEA    supermarket wayfinding: aisle signs, shelf tags, a top-down floor plan
+  PICTURE the store's floor plan with your route drawn through the aisles
+  COLOUR+TYPE  produce green dominant, lemon signage support, tomato accent; Rubik signage + Figtree text
+  LAYOUT  catalog grid with a cart rail; route page puts the map first with a stop list beside it
+*/
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.checker{
-  border: 2px solid #000;
+:root {
+  color-scheme: light;
+  --bg: 255 255 255;
+  --paper: 243 246 240;
+  --ink: 16 35 28;
+  --muted: 86 104 95;
+  --line: 222 229 220;
+  --leaf: 15 90 58;
+  --deep: 10 58 38;
+  --lemon: 255 210 63;
+  --tomato: 232 76 45;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: 9 24 18;
+    --paper: 16 36 28;
+    --ink: 236 244 238;
+    --muted: 156 178 166;
+    --line: 36 60 49;
+    --leaf: 52 168 112;
+    --deep: 6 18 13;
+    --tomato: 255 112 84;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 9 24 18;
+  --paper: 16 36 28;
+  --ink: 236 244 238;
+  --muted: 156 178 166;
+  --line: 36 60 49;
+  --leaf: 52 168 112;
+  --deep: 6 18 13;
+  --tomato: 255 112 84;
 }
 
-/* Hide scrollbar for Chrome, Safari, and Opera */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+* { min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+h1, h2, h3 { @apply font-display; text-wrap: balance; line-height: 1.08; }
+:focus-visible { outline: 3px solid rgb(var(--lemon)); outline-offset: 2px; border-radius: 10px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 font-semibold transition
+      min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-leaf text-white hover:brightness-110; }
+  .btn-lemon { @apply btn bg-lemon text-deep hover:brightness-105; }
+  .btn-ghost { @apply btn border border-line bg-bg text-ink hover:bg-paper; }
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70
+      outline-none focus:border-leaf focus:ring-2 focus:ring-leaf/25;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .tag { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[13px] font-semibold whitespace-nowrap; }
 }
 
-/* Hide scrollbar for IE, Edge, and Firefox */
-.no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.route-live { stroke-dasharray: 10 12; animation: march 0.9s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -22; } }
+@media (prefers-reduced-motion: reduce) {
+  .route-live { animation: none; }
+  * { transition: none !important; }
 }

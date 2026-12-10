@@ -4,27 +4,29 @@ const cors = require("cors");
 const mongoose = require('mongoose');
 const mainRouter = require("./routes/index");
 
-mongoose.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-})
-.then(() => console.log('Connected to MongoDB'))
-.catch((err) => console.error('Failed to connect to MongoDB', err));
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('Connected to MongoDB'))
+    .catch((err) => console.error('Failed to connect to MongoDB', err));
 
-const port = process.env.PORT || 3000;
 const app = express();
 
-app.use(express.json());
+// CORS_ORIGIN: comma-separated list of allowed frontend origins; unset allows any origin.
+const origins = (process.env.CORS_ORIGIN || "").split(",").map((o) => o.trim()).filter(Boolean);
 app.use(cors({
-  origin: 'https://shoppy-mart-ochre.vercel.app',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], 
-  credentials: true
+    origin: origins.length ? origins : true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
 }));
+app.use(express.json());
 
-app.options('*', cors()); 
-
+app.get("/api/health", (req, res) => {
+    res.json({ ok: true, db: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
+});
 app.use("/api/", mainRouter);
 
-app.listen(port, () => {
-    console.log("Server is running on port " + port);
-});
+// Vercel imports the app; locally we listen on a port.
+if (!process.env.VERCEL) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => console.log("Server is running on port " + port));
+}
+
+module.exports = app;

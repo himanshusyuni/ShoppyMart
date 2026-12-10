@@ -131,7 +131,7 @@ router.post("/removeFromCart/:id", authMiddleware, async (req, res) => {
         existingItem.quantity -= 1;
 
         if (existingItem.quantity <= 0) {
-            cart.itemList = cart.itemList.filter(i => i.itemId.toString() !== itemId);
+            cart.items = cart.items.filter(i => i.itemId.toString() !== itemId);
         }
         await cart.save();
         res.json({ message: "Item removed from cart successfully" });
