@@ -27,11 +27,16 @@ export default function App() {
     fetchCatalog()
       .then((items) => {
         setCatalog(items);
-        if (session.test && !Object.keys(saved).length) {
-          const starter = {};
-          for (const p of items) if (TEST_CART[p.name]) starter[p.id] = TEST_CART[p.name];
-          setCart(starter);
-          saveCart(session, starter);
+        // Drop products the catalog no longer has (e.g. a cart saved in demo mode).
+        const known = new Set(items.map((p) => p.id));
+        let next = Object.fromEntries(Object.entries(saved).filter(([id]) => known.has(id)));
+        if (session.test && !Object.keys(next).length) {
+          next = {};
+          for (const p of items) if (TEST_CART[p.name]) next[p.id] = TEST_CART[p.name];
+        }
+        if (JSON.stringify(next) !== JSON.stringify(saved)) {
+          setCart(next);
+          saveCart(session, next);
         }
         setCatalogError("");
       })
